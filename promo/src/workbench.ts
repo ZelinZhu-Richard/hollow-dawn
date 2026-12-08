@@ -5,7 +5,7 @@
 import type { FC } from 'react';
 import { ABILITY_TAGS, CAPTIONS, DURATION, FPS, H, SHOTS, SLAMS, W, beatF } from './timeline';
 import { SFX, SFX_MASTER } from './sfx';
-import { BGM_VOLUME, HollowDawnPromo } from './Main';
+import { BGM_VOLUME, HollowDawnPromo, PERKS_PUSH } from './Main';
 import { C } from './theme';
 import {
   AbilityScene, BOSS_DEFAULTS, BossScene, DUSK_DEFAULTS, DuskScene, LOCKUP_DEFAULTS, LockupScene, OpenScene,
@@ -53,7 +53,8 @@ export const WORKBENCH = {
       props: { ...BOSS_DEFAULTS },
       schema: [text('eyebrow', 'Eyebrow', BOSS_DEFAULTS.eyebrow), text('title', 'Title (| = line break)', BOSS_DEFAULTS.title), text('moves', 'Moves (comma list)', BOSS_DEFAULTS.moves), px('titleSize', 'Title size', BOSS_DEFAULTS.titleSize, 100, 200), color('accent', 'Last move colour', BOSS_DEFAULTS.accent)] },
     footage('bossFight', 'S8 boss fight'),
-    footage('perks', 'S9 legendary perks'),
+    { ...footage('perks', 'S9 legendary perks'), props: { clip: S.perks.clip, offset: S.perks.offset, push: PERKS_PUSH, duration: S.perks.dur }, durationProp: 'duration',
+      schema: [num('push', 'Push-in', PERKS_PUSH, 0, 0.8, 0.01)] },
     footage('dawn', 'S9 Dawnbreaker'),
     { id: 'sunrise', label: 'S10 hold until dawn', from: S.sunrise.from, duration: S.sunrise.dur, component: C_(SunriseScene),
       props: { ...SUNRISE_DEFAULTS },

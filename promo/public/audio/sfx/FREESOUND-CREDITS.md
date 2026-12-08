@@ -91,13 +91,6 @@ Edits: None recorded; update if edited.
 ~~~
 
 ~~~text
-fs-389590.mp3 — Swing Woosh by Jofae
-https://freesound.org/people/Jofae/sounds/389590/
-CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
-Edits: None recorded; update if edited.
-~~~
-
-~~~text
 fs-504626.mp3 — BODY FALL - V HVY - DIRT by leonelmail
 https://freesound.org/people/leonelmail/sounds/504626/
 CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
@@ -174,10 +167,72 @@ CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
 Edits: None recorded; update if edited.
 ~~~
 
-## Derived files
+~~~text
+fs-563010-t20.wav — Explosion.mp3 by florianreichelt
+https://freesound.org/people/florianreichelt/sounds/563010/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: 2026-12-08T19:33:21+00:00: first 20 frames @30fps (0.6667 s) trimmed so the attack lands near the file head; decoded from the MP3 preview to 48 kHz 16-bit WAV (ffmpeg). Not an original lossless file.
+~~~
 
-Trimmed WAV derivatives of the previews above (same source and licence, CC0):
+~~~text
+fs-804682-t18.wav — PLASMA IMPACT TWO by johnjohnfm
+https://freesound.org/people/johnjohnfm/sounds/804682/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: 2026-12-08T19:33:21+00:00: first 18 frames @30fps (0.6000 s) trimmed so the attack lands near the file head; decoded from the MP3 preview to 48 kHz 16-bit WAV (ffmpeg). Not an original lossless file.
+~~~
 
-- `fs-563010-t20.wav` ← fs:563010, first 20 frames removed
-- `fs-804682-t18.wav` ← fs:804682, first 18 frames removed
-- `fs-258195-t30.wav` ← fs:258195, first 30 frames removed
+~~~text
+fs-258195-t30.wav — Deep Explosion by Kodack
+https://freesound.org/people/Kodack/sounds/258195/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: 2026-12-08T19:33:21+00:00: first 30 frames @30fps (1.0000 s) trimmed so the attack lands near the file head; decoded from the MP3 preview to 48 kHz 16-bit WAV (ffmpeg). Not an original lossless file.
+~~~
+
+~~~text
+fs-523374.mp3 — Open_field_winds_summer_ambience.wav by nickmaysoundmusic
+https://freesound.org/people/nickmaysoundmusic/sounds/523374/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
+
+~~~text
+fs-523378.mp3 — clarice_house_woods_ambience_summer_3.wav by nickmaysoundmusic
+https://freesound.org/people/nickmaysoundmusic/sounds/523378/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
+
+~~~text
+fs-746365.mp3 — Southern Summer Evening Ambience with Crickets 4 by RyanKingArt
+https://freesound.org/people/RyanKingArt/sounds/746365/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
+
+~~~text
+bed-day.wav — Open_field_winds_summer_ambience.wav by nickmaysoundmusic
+https://freesound.org/people/nickmaysoundmusic/sounds/523374/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: 2026-12-08T19:56:03+00:00: ambience bed for film frames 0–344 — first 344 frames of the preview, RMS normalised to −30 dBFS, 15-frame fades, 48 kHz 16-bit WAV (analysis/make-beds.py). Not an original lossless file.
+~~~
+
+~~~text
+bed-night.wav — Southern Summer Evening Ambience with Crickets 4 by RyanKingArt
+https://freesound.org/people/RyanKingArt/sounds/746365/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: 2026-12-08T19:56:03+00:00: ambience bed for film frames 336–1185 — first 849 frames of the preview, RMS normalised to −30 dBFS, 15-frame fades, 48 kHz 16-bit WAV (analysis/make-beds.py). Not an original lossless file.
+~~~
+
+~~~text
+bed-dawn.wav — clarice_house_woods_ambience_summer_3.wav by nickmaysoundmusic
+https://freesound.org/people/nickmaysoundmusic/sounds/523378/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: 2026-12-08T19:56:03+00:00: ambience bed for film frames 1169–1404 — first 235 frames of the preview, RMS normalised to −30 dBFS, 15-frame fades, 48 kHz 16-bit WAV (analysis/make-beds.py). Not an original lossless file.
+~~~
+
+~~~text
+fs-812646.mp3 — Sound Design Elements Whoosh SFX 011 by AudioPapkin
+https://freesound.org/people/AudioPapkin/sounds/812646/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~

@@ -57,15 +57,15 @@ export const DURATION = SHOTS.lockup.from + SHOTS.lockup.dur;
 
 // quad-split quadrants (clip + first frame), staggered opens are inside the scene
 export const QUADS = [
-  { clip: 'shotgun', offset: 24, name: 'BRAKEMAN 12', kind: 'SHOTGUN' },
-  { clip: 'rifle', offset: 30, name: 'KESTREL AR', kind: 'RIFLE' },
-  { clip: 'smg', offset: 20, name: 'VESPER SMG', kind: 'SMG' },
-  { clip: 'gatling', offset: 26, name: 'HURRICANE', kind: 'AIRDROP GATLING' },
+  { clip: 'shotgun', offset: 14, name: 'BRAKEMAN 12', kind: 'SHOTGUN' },
+  { clip: 'rifle', offset: 50, name: 'KESTREL AR', kind: 'RIFLE' },
+  { clip: 'smg', offset: 30, name: 'VESPER SMG', kind: 'SMG' },
+  { clip: 'gatling', offset: 44, name: 'HURRICANE', kind: 'AIRDROP' },
 ];
 
 // Captions (Q11: 64 px display, bone on ink scrim). from/to are beats.
 export const CAPTIONS: { text: string; b0: number; b1: number; eyebrow?: string }[] = [
-  { text: 'Scavenge by day.', b0: 10.5, b1: 15, eyebrow: 'Island 7 · Quarantine zone' },
+  { text: 'Scout the island by day.', b0: 10.5, b1: 15, eyebrow: 'Island 7 · Quarantine zone' },
   { text: 'Build before dark.', b0: 15.4, b1: 19 },
   { text: 'They come out of the treeline.', b0: 24.5, b1: 31 },
   { text: 'Burn through the night.', b0: 35.4, b1: 39, eyebrow: 'Cindermaw projector' },

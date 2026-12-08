@@ -1,0 +1,20 @@
+{
+ "bed-day.wav": {
+  "src": "fs-523374.mp3",
+  "from_frame": 0,
+  "frames": 344,
+  "peak_dbfs": -12.260000228881836
+ },
+ "bed-night.wav": {
+  "src": "fs-746365.mp3",
+  "from_frame": 336,
+  "frames": 849,
+  "peak_dbfs": -16.639999389648438
+ },
+ "bed-dawn.wav": {
+  "src": "fs-523378.mp3",
+  "from_frame": 1169,
+  "frames": 235,
+  "peak_dbfs": -14.260000228881836
+ }
+}

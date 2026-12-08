@@ -66,6 +66,12 @@ const OPEN = [0, 4, 9, 13];
 const TAGS = [6, 11, 16, 21];
 const SLOT = ['4', '3', '2', '5'];
 export const QUAD_DEFAULTS = { tags: QUADS.map((q) => q.name).join('\n'), kinds: QUADS.map((q) => q.kind).join('\n') };
+// Fixes after review: every cell is present from frame 0 (night/steel checkerboard panels, TL already open on the b31
+// downbeat), two cells mirrored so four takes of one farmyard read as four places, corner labels at 32 px on panels
+// and given second-round beats (27/33/49/56 — the card's later event frames) so the grid keeps moving after 21.
+const PANEL = [C.night, '#141a2b', '#141a2b', C.night];
+const MIRROR = [false, true, true, false];
+const KIND_AT = [27, 33, 49, 56];
 export const QuadScene: React.FC<Partial<typeof QUAD_DEFAULTS>> = (props) => {
   const { tags, kinds } = { ...QUAD_DEFAULTS, ...props };
   const tagL = tags.split('\n'), kindL = kinds.split('\n');
@@ -74,21 +80,21 @@ export const QuadScene: React.FC<Partial<typeof QUAD_DEFAULTS>> = (props) => {
   return (
     <AbsoluteFill style={{ background: C.ink }}>
       {QUADS.map((q, i) => {
-        const open = ramp(f, OPEN[i], 9, EASE.snappy);
-        if (f < OPEN[i]) return null;
+        const open = ramp(f, OPEN[i] - 2, 9, EASE.snappy);
         const tr = i === 1;
         const zoom = tr ? mix(1, 1.85, zip) : mix(1.06, 1, open) * mix(1, 1.08, Math.pow(Math.min(1, f / 83), 2));
         const blur = tr ? 5 * Math.sin(Math.PI * zip) : 0;
+        const kind = ramp(f, KIND_AT[i], 8, EASE.snappy);
         return (
-          <div key={i} style={{ position: 'absolute', left: QPOS[i].x, top: QPOS[i].y, width: QW, height: QH, overflow: 'hidden', clipPath: CLIP, opacity: Math.min(1, open * 2.2) }}>
-            <div style={{ position: 'absolute', inset: 0, transform: `scale(${zoom.toFixed(4)})`, transformOrigin: tr ? '50% 55%' : '50% 60%', filter: blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : undefined }}>
+          <div key={i} style={{ position: 'absolute', left: QPOS[i].x, top: QPOS[i].y, width: QW, height: QH, overflow: 'hidden', clipPath: CLIP, background: PANEL[i] }}>
+            <div style={{ position: 'absolute', inset: 0, opacity: Math.min(1, open * 2.2), transform: `scale(${zoom.toFixed(4)})${MIRROR[i] ? ' scaleX(-1)' : ''}`, transformOrigin: tr ? '50% 55%' : '50% 60%', filter: blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : undefined }}>
               <Footage clip={q.clip} offset={q.offset} />
             </div>
-            <AbsoluteFill style={{ background: `linear-gradient(180deg, ${alpha(C.ink, 0)} 55%, ${alpha(C.ink, 0.6)} 100%)` }} />
-            <div style={{ position: 'absolute', left: 30, bottom: 30 }}>
+            <AbsoluteFill style={{ background: `linear-gradient(180deg, ${alpha(C.ink, 0)} 50%, ${alpha(C.ink, 0.65)} 100%)` }} />
+            <div style={{ position: 'absolute', left: 30, bottom: 30, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+              <div style={{ fontFamily: FONT.mono, fontSize: 32, letterSpacing: '0.24em', color: C.ember, background: C.panel, padding: '6px 14px', opacity: kind, transform: `translateY(${((1 - kind) * 12).toFixed(1)}px)`, textTransform: 'uppercase' }}>{kindL[i] ?? ''}</div>
               <KeyTag k={SLOT[i]} name={tagL[i] ?? ''} at={TAGS[i]} size={36} />
             </div>
-            <div style={{ position: 'absolute', right: 34, top: 26, fontFamily: FONT.mono, fontSize: 24, letterSpacing: '0.3em', color: alpha(C.bone, 0.7), opacity: ramp(f, TAGS[i] + 3, 8, EASE.out) }}>{kindL[i] ?? ''}</div>
           </div>
         );
       })}
@@ -162,7 +168,8 @@ export const BossScene: React.FC<Partial<typeof BOSS_DEFAULTS>> = (props) => {
         const u = ramp(f, HIT + d, 16, EASE.snappy);
         if (f < HIT + d) return null;
         const r = mix(160, k ? 520 : 760, u);
-        return <div key={k} style={{ position: 'absolute', left: 960 - r, top: 520 - r * 0.62, width: r * 2, height: r * 1.24, borderRadius: '50%', border: `${k ? 2 : 4}px solid ${alpha(C.ember, (1 - u) * (k ? 0.6 : 0.95))}`, boxShadow: `0 0 24px ${alpha(C.ember, (1 - u) * 0.45)}` }} />;
+        const hx = 960 + Math.min(190, Math.max(0, t) * 27); // head drifts ≈ +27 px/f after the crash (measured 843→850)
+        return <div key={k} style={{ position: 'absolute', left: hx - r, top: 520 - r * 0.62, width: r * 2, height: r * 1.24, borderRadius: '50%', border: `${k ? 2 : 4}px solid ${alpha(C.ember, (1 - u) * (k ? 0.6 : 0.95))}`, boxShadow: `0 0 24px ${alpha(C.ember, (1 - u) * 0.45)}` }} />;
       })}
       {/* read-outs: left column, staggered label → value (card 54–84 relative to HIT 46) */}
       {t >= 6 && (
@@ -198,7 +205,9 @@ export const SunriseScene: React.FC<Partial<typeof SUNRISE_DEFAULTS>> = (props) 
   const words = text.split(/\s+/).filter(Boolean).map((t, i, all) => ({ t, b: STEPS[Math.min(STEPS.length - 1, i - Math.max(0, all.length - STEPS.length))] ?? 63.6 + i * 0.6 }));
   return (
     <AbsoluteFill>
-      <Footage clip="sunrise" offset={SHOTS.sunrise.offset} />
+      <AbsoluteFill style={{ transform: 'scale(1.14)', transformOrigin: '100% 55%' }}>{/* crops the airdrop beacon off the left edge */}
+        <Footage clip="sunrise" offset={SHOTS.sunrise.offset} />
+      </AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, ${alpha(C.ink, 0.15)}, ${alpha(C.ink, 0.5)})` }} />
       <AbsoluteFill style={{ display: 'grid', placeItems: 'center' }}>
         <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: size, lineHeight: 0.86, textTransform: 'uppercase', color, whiteSpace: 'nowrap', textShadow: `0 6px 50px ${alpha(C.ink, 0.55)}` }}>
@@ -251,10 +260,10 @@ export const LockupScene: React.FC<Partial<typeof LOCKUP_DEFAULTS>> = (props) =>
   return (
     <AbsoluteFill style={{ background: C.ink, overflow: 'hidden' }}>
       {/* the same sunrise, now a dim backplate: the dawn is literally coming up behind the name */}
-      <AbsoluteFill style={{ opacity: 0.5 + 0.2 * lit, filter: 'blur(6px) saturate(1.15)', transform: 'scale(1.05)' }}>
+      <AbsoluteFill style={{ opacity: 0.78 + 0.12 * lit, filter: 'blur(6px) saturate(1.15)', transform: 'scale(1.18)', transformOrigin: '100% 55%' }}>
         <Footage clip="sunrise" offset={SHOTS.sunrise.offset! + SHOTS.sunrise.dur} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: `radial-gradient(90% 70% at 50% ${mix(118, 104, sunUp)}%, ${alpha(C.ember, 0.3 + 0.22 * lit + 0.25 * flash)}, transparent 62%), linear-gradient(180deg, ${alpha(C.ink, 0.66 - 0.1 * lit)}, ${alpha(C.ink, 0.86 - 0.12 * lit)})` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(90% 70% at 50% ${mix(118, 104, sunUp)}%, ${alpha(C.ember, 0.3 + 0.22 * lit + 0.25 * flash)}, transparent 62%), linear-gradient(180deg, ${alpha(C.ink, 0.5 - 0.1 * lit)}, ${alpha(C.ink, 0.74 - 0.12 * lit)})` }} />
       <AbsoluteFill style={{ transform: `scale(${push.toFixed(5)})` }}>
         <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
           <line x1={0} y1={CY} x2={lineEnd * ext} y2={CY} stroke={lineC} strokeWidth={2} strokeDasharray="14 12" opacity={ext} />

@@ -67,13 +67,35 @@ Grid: BPM 86.668, T = 0.69230 s, beat0 = 0.4822 s (`analysis/beat_data.json`). P
 
 | # | Beats | Footage | Key motion | Text | SFX |
 |---|---|---|---|---|---|
-| S1 | 6.5–15 | `day-crane` HUD off | crane rise over Harrow Farm | eyebrow "ISLAND 7 · QUARANTINE ZONE" types in b8; caption "SCAVENGE BY DAY." b11 | wind amb, soft whoosh |
-| S2 | 15–19 | `day-build` HUD on | turret placed, loot | "BUILD BEFORE DARK." | build thunk |
+| S1 | 6.5–15 | `day-crane` HUD off | crane rise over Harrow Farm | caption "SCOUT THE ISLAND BY DAY." with eyebrow "ISLAND 7 · QUARANTINE ZONE" b10.5 | day bed (field wind + birds) |
+| S2 | 15–19 | `day-build` HUD on | turret, then sun lamp placed | "BUILD BEFORE DARK." | build thunk |
 | S3 | 19–23 | `dusk` HUD off | sun sinks in 2.8 s | card "WHEN THE SUN GOES DOWN" | riser into b23 |
 | S4 | 23–31 | `horde` HUD off | b23 hard cut (slam #1 bass hit, frame unchanged — no flash), slow low push on eyes in the treeline | "THEY COME OUT OF THE TREELINE." | groans, impact |
-| S5 | 31–35 | quad: shotgun / rifle / SMG / Gatling | staggered quadrant opens, TR punch-in on b33 | weapon tags; caption "AIRDROPS. GATLINGS." | gunfire |
-| S6 | 35–39 | `flamer` HUD on | hero | "BURN THROUGH THE NIGHT." | flame |
-| S7 | 39–47 | `dash`, `slam`, `frag`, `flare` | cut each 2 beats | ability tag (key + name) | whoosh/impact/explosion |
-| S8 | 47–55 | `boss` HUD off → `boss-fight` HUD on (b51) | crash zoom on b47 + impact shake | "THE HOLLOW KING" | roar, impact |
-| S9 | 55–63 | `perks` (b55–59) → `dawn` (b59–63) | perk cards; strike beam; b63 flash cut | "PICK YOUR PERKS." / "DAWNBREAKER." | riser → impact |
-| S10 | 63–73.5 | `sunrise` HUD off → stage | pull-back; lockup shrink b67, ignition b69, CTA b70, hold | "HOLD UNTIL DAWN." → HOLLOW DAWN · "PLAY IN YOUR BROWSER" | impact on ignite, sparkle tail |
+| S5 | 31–35 | quad: shotgun / rifle / SMG / Gatling | four panels present on b31, footage opens staggered 0/4/9/13, tags 6/11/16/21, type labels 27/33/49/56, TR punch-in 37–47 | weapon tags + type labels (no caption: the tags are the copy) | gunfire, one per open |
+| S6 | 35–39 | `flamer` HUD on | hero | "BURN THROUGH THE NIGHT." (eyebrow CINDERMAW PROJECTOR) | flame |
+| S7 | 39–45 | `dash`, `slam`, `frag`, `flare` | cut every 1.5 beats (b39/40.5/42/43.5) | ability tag (key + name) | whoosh/impact/explosion |
+| S8 | 45–51 | `boss` HUD off (wide from b45, crash lands b47) | crash zoom on b47 + impact shake | "THE HOLLOW KING" | roar, impact |
+| S8b | 51–55 | `boss-fight` HUD on | boss slam shockwave | "TAKE HIM DOWN BEFORE SUNRISE." | boom |
+| S9 | 55–63 | `perks` (b55–59, slow push 1→1.38) → `dawn` (b59–63, blast on b62) | perk cards; strike beam; b63 flash cut | "PICK YOUR PERKS." / eyebrow "X · DAWNBREAKER" + "CALL DOWN THE SUN." | chime / riser → hit |
+| S10 | 63–74 | `sunrise` HUD off → lockup over the dimmed sunrise | crane-out; lockup starts b67.4, DAWN hard-fills on b70 (frame 1321), eyebrow + CTA rise after, hold to the end | "HOLD UNTIL DAWN." → HOLLOW DAWN · "PLAY IN YOUR BROWSER" | dawn bed, rush-in whoosh, metal hit + low on ignite, shimmer tail |
+
+## As built (after the independent review)
+
+Film: 1404 frames (46.8 s). Cuts measured on the rendered BGM stem: max error 0.78 f (≤3 f pass). Mix: −16.5 LUFS integrated, −1.2 dBTP;
+no-BGM version −19.3 LUFS, −2.7 dBTP, no silent stretch after the 5-frame fade-in. Output AAC offset +1.29 f measured and compensated.
+
+Audio: ambience beds (day / night / dawn) under everything so the no-BGM cut is never silent; BGM ducks −5 dB for ~1 s under the
+three slams (b23, b47, Dawnbreaker blast) so the crash impact is the loudest moment of the film without clipping. All SFX CC0 (see
+public/audio/sfx/FREESOUND-CREDITS.md); derived files (trims, beds) recorded in audio-manifest.json. Music: "G Eazy NBA type" by Arulo
+(Mixkit Stock Music Free License) — not committed; copy from the skill's assets/audio/bgm/g-eazy-nba-type.mp3 to public/audio/bgm.mp3
+and run analysis/make-bgm.py.
+
+Further recorded deviations:
+- tension-camera-moves B: used as an in-engine crane pull-back with the tagline landing on it; no sibling-by-sibling isolation
+  (there are no sibling elements in a game world) and no 40 f stillness — the stillness moves to the lockup hold (R1).
+- quad-split: no brightness checkerboard of contrasting colours (all four cells are night footage); instead night/steel panel tones
+  and two mirrored cells to separate four takes of one farmyard.
+- Q8 (outro as energy peak): deliberately inverted. The film's peak is the Dawnbreaker slam at b62–b63; the lockup sits in the
+  track's breakdown (from b64) as the calm after the night, which is the game's own promise. Ignition on b70 is its single accent.
+- Scavenging is not filmed as an action (loot markers are visible in S1/S2); the S1 caption says "scout" to match the aerial.
+- Spitters are spawned in the horde shots but are not individually identifiable at trailer distance.

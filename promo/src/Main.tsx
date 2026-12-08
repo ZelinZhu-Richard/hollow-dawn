@@ -11,7 +11,8 @@ export const promoSchema = z.object({ bgm: z.boolean() });
 export type PromoProps = z.infer<typeof promoSchema>;
 
 const S = SHOTS;
-export const BGM_VOLUME = 0.6;
+export const BGM_VOLUME = 0.74;
+export const PERKS_PUSH = 0.38; // slow push on the legendary cards so they read
 const At: React.FC<{ s: { from: number; dur: number }; children: React.ReactNode; name?: string }> = ({ s, children, name }) => (
   <Sequence from={s.from} durationInFrames={s.dur} name={name}>{children}</Sequence>
 );
@@ -30,7 +31,7 @@ export const HollowDawnPromo: React.FC<PromoProps> = ({ bgm }) => (
     })}
     <At s={S.boss} name="S8 boss"><BossScene /></At>
     <At s={S.bossFight} name="S8 boss fight"><FootageUnit clip="boss-fight" offset={S.bossFight.offset} /></At>
-    <At s={S.perks} name="S9 perks"><FootageUnit clip="perks" offset={S.perks.offset} /></At>
+    <At s={S.perks} name="S9 perks"><FootageUnit clip="perks" offset={S.perks.offset} push={PERKS_PUSH} duration={S.perks.dur} /></At>
     <At s={S.dawn} name="S9 dawn"><FootageUnit clip="dawn" offset={S.dawn.offset} /></At>
     <At s={S.sunrise} name="S10 sunrise"><SunriseScene /></At>
     <At s={S.lockup} name="S10 lockup"><LockupScene /></At>

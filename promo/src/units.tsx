@@ -1,6 +1,7 @@
 // Prop-driven units shared by Main.tsx and src/workbench.ts (one source → parity).
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { EASE, ramp } from './lib/Polish';
 import { Caption, FlashCut, Footage, Grain, Scrim, Vignette } from './components';
 import { C } from './theme';
 
@@ -26,7 +27,14 @@ export const OverlayUnit: React.FC<Partial<typeof OVERLAY_DEFAULTS>> = ({ vignet
 );
 OverlayUnit.displayName = 'VignetteGrain';
 
-export const FootageUnit: React.FC<{ clip?: string; offset?: number }> = ({ clip = 'horde', offset = 0 }) => (
-  <AbsoluteFill><Footage clip={clip} offset={offset} /></AbsoluteFill>
-);
+/** Gameplay clip; optional slow push-in (push = extra scale reached at the end of the clip window). */
+export const FootageUnit: React.FC<{ clip?: string; offset?: number; push?: number; duration?: number }> = ({ clip = 'horde', offset = 0, push = 0, duration = 83 }) => {
+  const f = useCurrentFrame();
+  const k = push ? 1 + push * ramp(f, 0, duration, EASE.swift) : 1;
+  return (
+    <AbsoluteFill style={{ transform: k !== 1 ? `scale(${k.toFixed(5)})` : undefined, transformOrigin: '50% 50%' }}>
+      <Footage clip={clip} offset={offset} />
+    </AbsoluteFill>
+  );
+};
 FootageUnit.displayName = 'Footage';
