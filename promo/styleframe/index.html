@@ -1,0 +1,23 @@
+<!doctype html><html><head><style>
+:root{--ink:#070a14;--night:#0b1020;--ember:#ff7a3c;--bone:#e8e4d8;--dim:rgba(232,228,216,.55);--line:rgba(232,228,216,.16);
+--display:"Avenir Next Condensed","DIN Condensed","Arial Narrow",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+body{margin:0;background:#000}
+.f{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:var(--display);color:var(--bone)}
+.bg{position:absolute;inset:0;background-size:cover}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:340px;background:linear-gradient(180deg,transparent,rgba(7,10,20,.78))}
+.cap{position:absolute;left:120px;bottom:110px;font-weight:800;font-size:64px;letter-spacing:.02em;text-transform:uppercase;line-height:.9}
+.eyebrow{position:absolute;left:120px;bottom:200px;font-family:var(--mono);font-size:30px;letter-spacing:.32em;color:var(--ember);text-transform:uppercase}
+.rule{position:absolute;left:96px;bottom:110px;width:4px;height:120px;background:var(--ember)}
+.card{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 110%,rgba(255,122,60,.18),transparent 55%),linear-gradient(180deg,rgba(7,10,20,.5),rgba(7,10,20,.92))}
+.big{font-weight:800;font-size:190px;line-height:.84;text-transform:uppercase;text-align:center}
+.big span{color:transparent;-webkit-text-stroke:3px var(--bone)}
+.lock{font-weight:800;font-size:250px;line-height:.84;text-transform:uppercase;white-space:nowrap}
+.lock span{color:#fff5ee;text-shadow:0 0 14px #fff,0 0 60px var(--ember)}
+.cta{margin-top:56px;display:inline-block;background:var(--ember);color:var(--ink);font:700 44px/1 var(--display);letter-spacing:.2em;padding:26px 48px;clip-path:polygon(0 0,100% 0,100% 68%,94% 100%,0 100%);text-transform:uppercase}
+.tag{position:absolute;left:60px;top:60px;display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:32px;letter-spacing:.2em;background:rgba(8,11,22,.62);border-left:4px solid var(--ember);padding:14px 22px}
+.tag b{background:var(--bone);color:var(--ink);padding:2px 12px;font-weight:700}
+</style></head><body>
+<div class="f" id="f1"><div class="bg" style="background-image:url(bg-day.png)"></div><div class="scrim"></div><div class="eyebrow">Island 7 · Quarantine zone</div><div class="rule"></div><div class="cap">Scavenge by day.</div></div>
+<div class="f" id="f2"><div class="bg" style="background-image:url(bg-night.png);filter:brightness(.55)"></div><div class="card"><div class="big">When the sun<br><span>goes down</span></div></div><div class="tag"><b>Q</b>SLIPSTREAM</div></div>
+<div class="f" id="f3"><div class="card" style="background:radial-gradient(90% 70% at 50% 100%,rgba(255,122,60,.35),transparent 60%),var(--ink)"><div style="text-align:center"><div style="font-family:var(--mono);font-size:30px;letter-spacing:.32em;color:var(--ember);margin-bottom:40px">ISLAND 7 · QUARANTINE ZONE</div><div class="lock">Hollow <span>Dawn</span></div><div class="cta">Play in your browser</div></div></div></div>
+</body></html>

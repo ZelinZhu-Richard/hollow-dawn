@@ -1,3 +1,18 @@
 .DS_Store
 *.bak
 node_modules/
+
+# promo video (promo/): generated or licence-restricted assets
+promo/out/
+promo/capture/frames/
+promo/capture/preview/
+promo/capture/sheet-*.png
+promo/capture/scout/
+promo/capture/scout-sheet.png
+promo/capture/capture.log
+promo/public/footage/
+promo/public/audio/bgm.mp3
+promo/public/audio/bgm-cut.wav
+promo/styleframe/bg-*.png
+promo/styleframe/f?.png
+promo/analysis/timeline.json
