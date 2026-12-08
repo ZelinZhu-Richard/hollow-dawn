@@ -16,11 +16,12 @@ CaptionUnit.displayName = 'Caption';
 export const FlashUnit: React.FC<{ duration?: number }> = ({ duration = 12 }) => <FlashCut duration={duration} />;
 FlashUnit.displayName = 'FlashCut';
 
-export const OVERLAY_DEFAULTS = { vignette: 0.32, grain: 0.05 };
-export const OverlayUnit: React.FC<Partial<typeof OVERLAY_DEFAULTS>> = ({ vignette = 0.32, grain = 0.05 }) => (
+export const OVERLAY_DEFAULTS = { vignette: 0.32, grain: 0.03 };
+export const OverlayUnit: React.FC<Partial<typeof OVERLAY_DEFAULTS>> = ({ vignette = 0.32, grain = 0.03 }) => (
   <AbsoluteFill style={{ pointerEvents: 'none' }}>
     <Vignette strength={vignette} inner={0.5} color={C.ink} />
-    <Grain opacity={grain} blend="soft-light" />
+    {/* plain blend on purpose: the workbench wraps each clip in its own layer, which isolates mix-blend-mode */}
+    <Grain opacity={grain} blend="normal" />
   </AbsoluteFill>
 );
 OverlayUnit.displayName = 'VignetteGrain';
