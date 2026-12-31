@@ -6,6 +6,11 @@ Scavenge the island by day. At night the horde comes out of the treeline. Hold u
 
 [![Watch the Hollow Dawn demo (0:47)](docs/demo-video.jpg)](https://zelinzhu-richard.github.io/demos/#hollow-dawn)
 
+
+https://github.com/user-attachments/assets/086190b1-db8a-4410-98c8-027ee0bc2afb
+
+
+
 ## Run
 
 From the repository root:
