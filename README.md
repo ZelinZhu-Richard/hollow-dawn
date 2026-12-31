@@ -4,6 +4,8 @@ A third-person zombie night-survival game built with three.js only. No build ste
 
 Scavenge the island by day. At night the horde comes out of the treeline. Hold until dawn, then do it again with less.
 
+[![Watch the Hollow Dawn demo (0:47)](docs/demo-video.jpg)](https://zelinzhu-richard.github.io/demos/#hollow-dawn)
+
 ## Run
 
 From the repository root:
